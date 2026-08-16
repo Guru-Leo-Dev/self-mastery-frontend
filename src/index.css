@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300..800&family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Quicksand:wght@400..700&family=Baloo+2:wght@400..800&family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+
+/* ==========================================================================
+   Theme system
+   --------------------------------------------------------------------------
+   Tailwind v4's @theme block registers variable NAMES once and compiles them
+   into utilities that reference var(--color-xxx) (not literal values). That
+   means every component already using bg-background / text-gold / etc keeps
+   working unchanged - switching themes is just re-assigning the underlying
+   CSS custom property values, scoped by [data-theme][data-mode] attributes
+   set on <html> by src/store/themeStore.ts.
+   ========================================================================== */
+
+@theme {
+  /* Registers the utility names Tailwind generates (bg-background, text-gold, ...).
+     Values here are the fallback (Royal Gold / dark) - actual active values are
+     supplied by the [data-theme][data-mode] blocks below, which override the
+     same custom properties at :root scope. */
+  --color-background: #0B0B0D;
+  --color-surface: #151518;
+  --color-surface-hover: #1C1C20;
+  --color-border: #232327;
+  --color-gold: #C9A227;
+  --color-gold-soft: #E4C767;
+  --color-gold-deep: #8f7318;
+  --color-gold-muted: rgba(201, 162, 39, 0.16);
+  --color-text: #F5F5F5;
+  --color-text-secondary: #A0A0A0;
+  --color-danger: #E5484D;
+  --color-success: #4CB782;
+  --color-warning: #D9A441;
+
+  --font-heading: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-gold-glow: 0 0 0 1px rgba(201, 162, 39, 0.25), 0 8px 24px rgba(201, 162, 39, 0.08);
+}
+
+@layer base {
+  /* ---------- Royal Gold (default) ---------- */
+  [data-theme='gold'][data-mode='dark'] {
+    --color-background: #0B0B0D;
+    --color-surface: #151518;
+    --color-surface-hover: #1C1C20;
+    --color-border: #232327;
+    --color-gold: #C9A227;
+    --color-gold-soft: #E4C767;
+    --color-gold-deep: #8f7318;
+    --color-gold-muted: rgba(201, 162, 39, 0.16);
+    --color-text: #F5F5F5;
+    --color-text-secondary: #A0A0A0;
+    --font-heading: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 0.875rem;
+  }
+  [data-theme='gold'][data-mode='light'] {
+    --color-background: #FAF8F4;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #F1EDE4;
+    --color-border: #E4DFD3;
+    --color-gold: #B08D1F;
+    --color-gold-soft: #8C6E14;
+    --color-gold-deep: #6E560F;
+    --color-gold-muted: rgba(176, 141, 31, 0.12);
+    --color-text: #1C1A16;
+    --color-text-secondary: #6B6357;
+    --font-heading: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 0.875rem;
+  }
+
+  /* ---------- Royal Woody ---------- */
+  [data-theme='woody'][data-mode='dark'] {
+    --color-background: #1A1410;
+    --color-surface: #241D17;
+    --color-surface-hover: #2E251D;
+    --color-border: #3A2F24;
+    --color-gold: #C08552;
+    --color-gold-soft: #DDA871;
+    --color-gold-deep: #7A5230;
+    --color-gold-muted: rgba(192, 133, 82, 0.16);
+    --color-text: #F2E9DD;
+    --color-text-secondary: #B0A18D;
+    --font-heading: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-body: 'Lora', ui-serif, Georgia, serif;
+    --radius-lg: 0.5rem;
+  }
+  [data-theme='woody'][data-mode='light'] {
+    --color-background: #F5EDE1;
+    --color-surface: #FFFBF3;
+    --color-surface-hover: #EFE3D1;
+    --color-border: #E0D0B8;
+    --color-gold: #8B5A2B;
+    --color-gold-soft: #6E4620;
+    --color-gold-deep: #4F3117;
+    --color-gold-muted: rgba(139, 90, 43, 0.12);
+    --color-text: #2E2318;
+    --color-text-secondary: #7A6A58;
+    --font-heading: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-body: 'Lora', ui-serif, Georgia, serif;
+    --radius-lg: 0.5rem;
+  }
+
+  /* ---------- Creamy ---------- */
+  [data-theme='creamy'][data-mode='dark'] {
+    --color-background: #241F1A;
+    --color-surface: #2E2822;
+    --color-surface-hover: #38312A;
+    --color-border: #443B32;
+    --color-gold: #E8B87A;
+    --color-gold-soft: #F2D2A3;
+    --color-gold-deep: #A9784A;
+    --color-gold-muted: rgba(232, 184, 122, 0.16);
+    --color-text: #F2E8DC;
+    --color-text-secondary: #B3A695;
+    --font-heading: 'Fraunces', ui-serif, Georgia, serif;
+    --font-body: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 1.25rem;
+  }
+  [data-theme='creamy'][data-mode='light'] {
+    --color-background: #FFF8F0;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #FBEEDF;
+    --color-border: #F0DFC9;
+    --color-gold: #C97C3D;
+    --color-gold-soft: #A8632C;
+    --color-gold-deep: #7A481F;
+    --color-gold-muted: rgba(201, 124, 61, 0.12);
+    --color-text: #3D3229;
+    --color-text-secondary: #9C8B7A;
+    --font-heading: 'Fraunces', ui-serif, Georgia, serif;
+    --font-body: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 1.25rem;
+  }
+
+  /* ---------- Funky ---------- */
+  [data-theme='funky'][data-mode='dark'] {
+    --color-background: #14101F;
+    --color-surface: #1F1830;
+    --color-surface-hover: #29203D;
+    --color-border: #392C50;
+    --color-gold: #E0218A;
+    --color-gold-soft: #FF5CB3;
+    --color-gold-deep: #9D1263;
+    --color-gold-muted: rgba(224, 33, 138, 0.18);
+    --color-text: #F5F0FF;
+    --color-text-secondary: #A99BC7;
+    --font-heading: 'Baloo 2', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 1.5rem;
+  }
+  [data-theme='funky'][data-mode='light'] {
+    --color-background: #FDF6FF;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #F7E9FB;
+    --color-border: #ECD4F3;
+    --color-gold: #B0179C;
+    --color-gold-soft: #8A1279;
+    --color-gold-deep: #630D57;
+    --color-gold-muted: rgba(176, 23, 156, 0.12);
+    --color-text: #241832;
+    --color-text-secondary: #7C6A93;
+    --font-heading: 'Baloo 2', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 1.5rem;
+  }
+
+  /* ---------- Futuristic ---------- */
+  [data-theme='futuristic'][data-mode='dark'] {
+    --color-background: #05080D;
+    --color-surface: #0C121B;
+    --color-surface-hover: #131B27;
+    --color-border: #1D2938;
+    --color-gold: #00C2D1;
+    --color-gold-soft: #5CE1EC;
+    --color-gold-deep: #007A85;
+    --color-gold-muted: rgba(0, 194, 209, 0.16);
+    --color-text: #E8F6FF;
+    --color-text-secondary: #7C93A8;
+    --font-heading: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 0.25rem;
+  }
+  [data-theme='futuristic'][data-mode='light'] {
+    --color-background: #F0F6FA;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #E3EFF5;
+    --color-border: #CFE0E9;
+    --color-gold: #0089A8;
+    --color-gold-soft: #006D86;
+    --color-gold-deep: #004C5C;
+    --color-gold-muted: rgba(0, 137, 168, 0.12);
+    --color-text: #0B1A24;
+    --color-text-secondary: #5C7280;
+    --font-heading: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --radius-lg: 0.25rem;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-muted);
+    color: var(--color-gold-soft);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 999px;
+    border: 2px solid var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--color-border) 70%, var(--color-text-secondary));
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, var(--color-gold-soft), var(--color-gold) 60%, var(--color-gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .surface-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes zoom-in-95 { from { opacity: 0; transform: scale(0.95) translate(-50%, -50%); } to { opacity: 1; transform: scale(1) translate(-50%, -50%); } }
+  @keyframes zoom-out-95 { from { opacity: 1; transform: scale(1) translate(-50%, -50%); } to { opacity: 0; transform: scale(0.95) translate(-50%, -50%); } }
+  @keyframes slide-in-from-top { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .animate-in { animation-duration: 200ms; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  .animate-out { animation-duration: 150ms; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+  [data-state='open'].fade-in-0, [data-state='open'].zoom-in-95 { animation-name: fade-in; }
+  [data-state='closed'].fade-out-0, [data-state='closed'].zoom-out-95 { animation-name: fade-out; }
+  .zoom-in-95[data-state='open'] { animation-name: zoom-in-95; }
+  .zoom-out-95[data-state='closed'] { animation-name: zoom-out-95; }
+  .slide-in-from-top-2[data-state='open'] { animation-name: slide-in-from-top; }
+}
